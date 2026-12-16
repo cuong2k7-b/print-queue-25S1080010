@@ -55,6 +55,12 @@ def in_tiep():
     # Tính tiền in
     tien_in = so_trang * GIA_TRANG
 
+    # Xóa lệnh đầu tiên khỏi hàng đợi
+    hang_doi.pop(0)
+
+    # Trừ số giấy đã sử dụng
+    giay_con -= so_trang
+
     return tien_in
 
 
