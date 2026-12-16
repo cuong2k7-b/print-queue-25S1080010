@@ -23,10 +23,15 @@ def gui_lenh_in(ma_sv, so_trang):
 
     return True
 def xem_hang_doi():
-    # Tính tổng số trang đang chờ in
+    # Tính tổng số trang và hiển thị từng lệnh
     tong_so_trang = 0
 
-    for lenh in hang_doi:
+    for stt, lenh in enumerate(hang_doi, start=1):
+        print(
+            f"{stt}. Ma SV: {lenh['ma_sv']}, "
+            f"So trang: {lenh['so_trang']}"
+        )
+
         tong_so_trang += lenh["so_trang"]
 
     return tong_so_trang
