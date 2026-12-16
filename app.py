@@ -6,9 +6,22 @@ hang_doi = []     # mỗi lệnh in: {"ma_sv": ..., "so_trang": ...}, theo thứ
 
 
 def gui_lenh_in(ma_sv, so_trang):
-    pass
+    # Kiểm tra số trang hợp lệ
+    if not isinstance(so_trang, int) or not (1 <= so_trang <= TRANG_TOI_DA):
+        return False
 
+    # Kiểm tra sinh viên đã có lệnh chờ
+    for lenh in hang_doi:
+        if lenh["ma_sv"] == ma_sv:
+            return False
 
+    # Thêm lệnh vào cuối hàng đợi
+    hang_doi.append({
+        "ma_sv": ma_sv,
+        "so_trang": so_trang
+    })
+
+    return True
 def xem_hang_doi():
     pass
 
