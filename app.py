@@ -23,7 +23,13 @@ def gui_lenh_in(ma_sv, so_trang):
 
     return True
 def xem_hang_doi():
-    pass
+    # Tính tổng số trang đang chờ in
+    tong_so_trang = 0
+
+    for lenh in hang_doi:
+        tong_so_trang += lenh["so_trang"]
+
+    return tong_so_trang
 
 
 def in_tiep():
