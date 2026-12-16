@@ -38,7 +38,24 @@ def xem_hang_doi():
 
 
 def in_tiep():
-    pass
+    global giay_con
+
+    # Kiểm tra hàng đợi có lệnh in không
+    if len(hang_doi) == 0:
+        return -1
+
+    # Lấy lệnh in đầu tiên
+    lenh_dau = hang_doi[0]
+    so_trang = lenh_dau["so_trang"]
+
+    # Kiểm tra số giấy còn lại
+    if so_trang > giay_con:
+        return -1
+
+    # Tính tiền in
+    tien_in = so_trang * GIA_TRANG
+
+    return tien_in
 
 
 if __name__ == "__main__":
