@@ -14,9 +14,14 @@ def gui_lenh_in(ma_sv, so_trang):
     for lenh in hang_doi:
         if lenh["ma_sv"] == ma_sv:
             return False
-   
-    return False
 
+    # Thêm lệnh vào cuối hàng đợi
+    hang_doi.append({
+        "ma_sv": ma_sv,
+        "so_trang": so_trang
+    })
+
+    return True
 def xem_hang_doi():
     pass
 
